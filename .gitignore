@@ -1,0 +1,37 @@
+# Java build output
+*.class
+build/
+target/
+out/
+.gradle/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Benchmark inputs and outputs, regenerable from scripts/
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+
+# don´t commit a genome, a read file or an alignment
+*.fa
+*.fasta
+*.fq
+*.fastq
+*.gz
+*.sam
+*.bam
+*.bai
+*.idx
+!src/test/resources/**
+
+# Python, for the evaluation and plotting scripts
+__pycache__/
+.venv/
+
+# OS noise
+.DS_Store
+*~
