@@ -21,8 +21,23 @@ class SequencesTest {
     }
 
     @Test
+    void softMaskedLowercaseGivesTheSameUppercaseResult() {
+        assertEquals("GTACGTACGT", Sequences.reverseComplement("acgtacgtac"));
+    }
+
+    @Test
+    void mixedCaseIsNormalisedToUppercase() {
+        assertEquals("GTACGTACGT", Sequences.reverseComplement("AcGtAcGtAc"));
+    }
+
+    @Test
     void anUnknownBaseIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> Sequences.reverseComplement("ACGX"));
+    }
+
+    @Test
+    void anIupacAmbiguityCodeIsStillRejected() {
+        assertThrows(IllegalArgumentException.class, () -> Sequences.reverseComplement("ACGR"));
     }
 
     @Test
