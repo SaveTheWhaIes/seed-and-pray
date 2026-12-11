@@ -1,0 +1,15 @@
+name: mapper-benchmark
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - minimap2
+  - bwa
+  - bowtie2
+  - samtools
+  - wgsim
+  - seqtk
+  - sra-tools
+  - ncbi-datasets-cli
+  - openjdk=21
