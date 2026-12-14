@@ -54,6 +54,23 @@ class FastqReaderTest {
     }
 
     @Test
+    void aPlusLineRepeatingTheNameWithoutTheCommentIsAccepted() throws Exception {
+        // The header is "@r1 first read" and the '+' line only "+r1", which the
+        // spec does not allow but real files contain.
+        List<Read> reads = readAll("plus_name.fq");
+
+        assertEquals(1, reads.size());
+        assertEquals("r1", reads.get(0).name());
+    }
+
+    @Test
+    void aPlusLineRepeatingAnotherNameIsRejected() throws Exception {
+        Path file = fixture("plus_other_name.fq");
+
+        assertThrows(IllegalArgumentException.class, () -> FastqReader.forEach(file, read -> { }));
+    }
+
+    @Test
     void anAtSignInAQualityStringIsNotARecordBoundary() throws Exception {
         List<Read> reads = readAll("tricky_quals.fq");
 
