@@ -45,6 +45,7 @@ public final class FastqReader {
                 if (title.isEmpty()) {
                     throw new IllegalArgumentException(problem(file, record, "has no name"));
                 }
+                String name = title.split("\\s+", 2)[0];
 
                 String baseLine = line(in, file, record, "sequence");
                 String plusLine = line(in, file, record, "'+' separator");
@@ -54,14 +55,16 @@ public final class FastqReader {
                     throw new IllegalArgumentException(problem(file, record,
                             "third line is not a '+' separator: " + plusLine));
                 }
-                if (plusLine.length() > 1 && !plusLine.substring(1).equals(title)) {
+
+                String repeated = plusLine.substring(1);
+                if (!repeated.isEmpty() && !repeated.equals(title) && !repeated.equals(name)) {
                     throw new IllegalArgumentException(problem(file, record,
                             "'+' line repeats a different name: " + plusLine));
                 }
 
                 byte[] bases = Bases.foldAll(baseLine.getBytes(StandardCharsets.ISO_8859_1));
                 byte[] quals = qualLine.getBytes(StandardCharsets.ISO_8859_1);
-                action.accept(new Read(title.split("\\s+", 2)[0], bases, quals));
+                action.accept(new Read(name, bases, quals));
             }
         }
     }
