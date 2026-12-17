@@ -2,7 +2,7 @@ name: mapper-benchmark
 channels:
   - conda-forge
   - bioconda
-  - defaults
+  - nodefaults
 dependencies:
   - _openmp_mutex=4.5
   - alsa-lib=1.2.16.1
@@ -123,4 +123,3 @@ dependencies:
   - xorg-libxt=1.3.1
   - xorg-libxtst=1.2.6
   - zstd=1.5.7
-prefix: /home/h-loh/miniconda3/envs/mapper-benchmark
