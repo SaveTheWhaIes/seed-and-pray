@@ -1,6 +1,7 @@
-#!/usr/bin/env bash
-# Lädt die Referenzgenome nach data/ref/. Aufruf aus dem Repo-Ordner: bash scripts/get_data.sh
-set -euo pipefail                      # bei jedem Fehler sofort abbrechen
+# Downloads the reference genomes into data/ref/
+# Run from the repository root: bash scripts/get_data.sh
+# Requires: ncbi-datasets-cli (see env/benchmark.yml) and unzip
+set -euo pipefail                      
 
 OUT=data/ref
 mkdir -p "$OUT"
@@ -15,10 +16,11 @@ download() {                           # $1 = NCBI-Accession, $2 = Dateiname
   echo "$name: $(grep -c '>' "$OUT/$name.fa") Contigs, $(grep -v '>' "$OUT/$name.fa" | tr -d '\n' | wc -c) bp"
 }
 
+# Main data sets: 
 download GCF_000005845.2 ecoli         # E. coli K-12 MG1655
 download GCF_000146045.2 yeast         # S. cerevisiae S288C (R64)
 
-# Bakterien unterschiedlicher Größe für die Index-Skalierung (Experiment C)
+# Bacteria of different sizes for index-scaling 
 download GCF_000027325.1 mgen          # Mycoplasma genitalium G37
 download GCF_000013425.1 saur          # Staphylococcus aureus NCTC 8325
 download GCF_000006765.1 paer          # Pseudomonas aeruginosa PAO1
