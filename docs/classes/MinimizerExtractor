@@ -1,0 +1,36 @@
+# MinimizerExtractor
+
+> **Goal:** Reduce a DNA sequence to a small, representative set of k-mers (minimizers) to quickly compare the reads and reference.
+
+## Context
+Step 2 of the short-read mapper. Used by both the index (step 3, reference)
+and the seed lookup (step 4, reads).
+
+## Input → Output
+- **In:** a `byte[]` of bases (upper case ASCII, only A, C, G, T, N), taken from a `Sequence` (reference, FASTA) or a `Read` (reads, FASTQ), plus `int k` (k-mer length) and `int w` (window size)
+- **Out:** `ArrayList<Minimizer>` in order of position, where `record Minimizer(long hash, int pos, boolean reverse)` holds the hash of the canonical k-mer, its position in the sequence and whether the reverse complement was the smaller one
+
+## Workflow
+1. Slide over the sequence and compute every k-mer.
+2. Use the canonical k-mer (min of forward and reverse complement) and hash it.
+3. For each window of w consecutive k-mers, keep the one with the smallest hash.
+4. Store each selected minimizer only once. (Because consecutive windows often share the minimizer)
+
+## Usage
+List<Minimizer> m = MinimizerExtractor.extract(sequence, k, w);
+
+## Notes
+- k-mers containing N are skipped (`Bases.code` returns 4)
+- open: hash function (candidate: minimap2's invertible `hash64`)
+- open: tie rule when two k-mers in a window share the smallest hash
+- open: position convention (k-mer start vs. last base)
+- open: values for k and w (project specification)
+
+## Sources
+- Group Project Topics, BIOINF4103 (Huson), Topic 3 – project spec
+- Roberts M. et al. (2004). Reducing storage requirements for biological
+  sequence comparison. Bioinformatics 20(18):3363–3369.
+- Schleimer S. et al. (2003). Winnowing: local algorithms for document
+  fingerprinting. Proc. ACM SIGMOD.
+- Li H. (2018). Minimap2: pairwise alignment for nucleotide sequences.
+  Bioinformatics 34(18):3094–3100.
