@@ -9,6 +9,7 @@ dependencies:
   - bowtie2
   - samtools
   - wgsim
+  - mason
   - seqtk
   - sra-tools
   - ncbi-datasets-cli
