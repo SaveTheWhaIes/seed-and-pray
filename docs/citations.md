@@ -1,8 +1,10 @@
 # Citations
 
-## Pipeline tools
 
-- [Name](Link)
+## Pipeline tools
+- Mason 2.0.13 (`mason_simulator`, SeqAn 2.5.2), read simulator, installed via
+  bioconda. Options as documented in `mason_simulator --help`.
+
 
 ## Software packaging/containerisation tools
 
@@ -19,3 +21,13 @@
   `ReferenceSequence` and `SAMRecord`. https://github.com/samtools/htsjdk
 - Roberts, M. et al. (2004). Reducing storage requirements for biological
   sequence comparison. *Bioinformatics* 20(18), 3363-3369.
+
+## Benchmark
+
+- Huang, W. et al. (2012). ART: a next-generation sequencing read simulator.
+  *Bioinformatics* 28(4), 593-594.
+- Li, H. wgsim, a short read simulator. https://github.com/lh3/wgsim
+- Milhaven, M. and Pfeifer, S. P. (2023). Performance evaluation of six popular
+  short-read simulators. *Heredity* 130(2), 55-63.
+
+
