@@ -2,6 +2,7 @@
 
 
 ## Pipeline tools
+
 - Mason 2.0.13 (`mason_simulator`, SeqAn 2.5.2), read simulator, installed via
   bioconda. Options as documented in `mason_simulator --help`.
 
@@ -22,6 +23,7 @@
 - Roberts, M. et al. (2004). Reducing storage requirements for biological
   sequence comparison. *Bioinformatics* 20(18), 3363-3369.
 
+
 ## Benchmark
 
 - Huang, W. et al. (2012). ART: a next-generation sequencing read simulator.
@@ -29,5 +31,6 @@
 - Li, H. wgsim, a short read simulator. https://github.com/lh3/wgsim
 - Milhaven, M. and Pfeifer, S. P. (2023). Performance evaluation of six popular
   short-read simulators. *Heredity* 130(2), 55-63.
-
-
+- SAM/BAM Format Specification Working Group. Sequence Alignment/Map Format
+  Specification. https://samtools.github.io/hts-specs/SAMv1.pdf (accessed 2026-12-21)
+- Li, H. minimap2 manual page. https://lh3.github.io/minimap2/minimap2.html ( accessed 2026-12-21)

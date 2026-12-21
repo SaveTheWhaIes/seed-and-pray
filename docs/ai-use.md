@@ -7,3 +7,5 @@
 | 2026-12-14 | Laurens | Claude Opus | Debugging + Documentation | Spelling and formatting |
 | 2026-12-16 | Pia | Claude Opus | Supporting tool for research, overview and drafting docs (parts 2-4) | Adapted to blueprint and spec |
 | 2026-12-17 | Hanna | Claude Opus | Wrotes the download() function in scripts/get_data.sh (downloads a genome from NCBI by accession, extracts the FASTA, prints contigs and length) | - |
+| 2026-12-21 | Hanna | Claude Opus | Refined the minimap2 command | changed command from `-a -sr` to `-ax sr`(`sr` is a preset that needs the option `-x`)|
+| 2026-12-21 | Hanna | Claude Opus | Correction of cripts/small_test.sh | Note that script should start with `#!/usr/bin/env bash` and helped with the output paths of the script | 
