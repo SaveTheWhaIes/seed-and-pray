@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Downloads the reference genomes into data/ref/
 # Run from the repository root: bash scripts/get_data.sh
 # Requires: ncbi-datasets-cli (see env/benchmark.yml) and unzip
