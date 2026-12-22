@@ -49,3 +49,30 @@ Results:
 - The read names are identical in Mason's truth SAM and in the mapper's SAM (we only looked at first three reads). Therefore the evaluator can match the reads by their name.
 - Soft-clipping can be noticed by the label S in the CIGAR column (SAM specification, Section 1.4). For soft clipping at the start of a read, the evaluator should correct POS considering the length of the soft clip.
 
+
+## Simulated data sets 
+All data sets were simulated with Mason (mason_simulator 2.0.13) from the E. coli reference (`data/ref/ecoli.fa`). Run with `bash scripts/simulate_all.sh` (default 10^5 reads per data set; for a quick test: `bash scripts/simulate_all.sh 1000`). 
+
+The following 12 data sets were simulated: 2 read lengths (100 and 150 bp) × 3 error rates (0.5 %, 2 % and 5 %) × with and without indels. All reads are single-end. To maintain reproducibility we use the same seed (`--seed 1`) for all data sets.
+
+| Error rate | Indels | Substitution | Insertion | Deletion |
+|---|---|---|---|---|
+| 0.5 % | no | 0.005 | 0 | 0 |
+| 0.5 % | yes | 0.004 | 0.0005 | 0.0005 |
+| 2 % | no | 0.02 | 0 | 0 |
+| 2 % | yes | 0.016 | 0.002 | 0.002 |
+| 5 % | no | 0.05 | 0 | 0 |
+| 5 % | yes | 0.04 | 0.005 | 0.005 |
+
+All values are probabilities per base. 
+
+For the data sets without indels, insertion and deletion are set to 0, because Mason uses 0.00005 by default.
+
+We decided to split the error rate into 80 % substitutions, 10 % insertions and 10 % deletions. Real Illumina reads have mostly substitution errors #TODO SOURCE, so the read simulation uses higher probabilities for indels than in real data. This is done to analyse the effect of indels on the mappers. The total error rate is the same with and without indels. 
+
+Output files are stored in `data/simulation/` (not in the repository):
+- `reads_<NAME>.fq` contains the simulated reads
+- `truth_<NAME>.sam` contains the true alignment of every read 
+
+
+## Evaluator 
