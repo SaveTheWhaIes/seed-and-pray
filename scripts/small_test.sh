@@ -6,8 +6,8 @@
 set -euo pipefail
 
 REF=data/ref/ecoli.fa
+OUT=data/simulation/small_test
 
-OUT=data/sim/small_test
 mkdir -p "$OUT"
 
 mason_simulator -ir "$REF" -n 1000 --seed 1 \
